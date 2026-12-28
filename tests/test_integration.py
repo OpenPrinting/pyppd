@@ -28,6 +28,7 @@ class TestIntegration(unittest.TestCase):
 *NickName: "Test Printer"
 *ModelName: "Test Model"
 *Product: "(Test Printer)"
+*Product: "(Test Printer 2)"
 """
         self.ppd_file = os.path.join(self.test_dir, "test.ppd")
         with open(self.ppd_file, "wb") as f:
@@ -67,6 +68,7 @@ class TestIntegration(unittest.TestCase):
         list_result = subprocess.run(["./pyppd-ppdfile", "list"],
                            check=True, capture_output=True)
         self.assertIn(b"pyppd-ppdfile:0/test.ppd", list_result.stdout)
+        self.assertEqual(len(list_result.stdout.splitlines()), 2)
         
         # Extract a PPD from the archive
         cat_result = subprocess.run(["./pyppd-ppdfile", "cat", "pyppd-ppdfile:test.ppd"],

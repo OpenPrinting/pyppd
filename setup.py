@@ -51,7 +51,7 @@ setup(
     ],
     entry_points={
         'console_scripts': [
-            'pyppd=pyppd.runner:main'
+            'pyppd=pyppd.runner:run'
         ]
     }
 )
