@@ -59,7 +59,8 @@ def run():
         f.write(archive)
 
     logging.debug(f'Setting executable permissions on "{options.output}"')
-    os.chmod(options.output, os.stat(options.output).st_mode | stat.S_IEXEC)
+    execute_mode = stat.S_IEXEC | stat.S_IXGRP | stat.S_IXOTH
+    os.chmod(options.output, os.stat(options.output).st_mode | execute_mode)
 
 if __name__ == "__main__":
     run()

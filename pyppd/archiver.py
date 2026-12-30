@@ -24,7 +24,9 @@ def archive(ppds_directory):
     """Returns executable archive with decompressor and compressed PPDs."""
     # Compression logic
     ppds_compressed = compress(ppds_directory)
-    
+    if not ppds_compressed:
+        return None
+
     # Read template
     template_path = Path(__file__).parent / "pyppd-ppdfile.in"
     with open(template_path, "rb") as f:
@@ -83,8 +85,9 @@ def compress(directory):
         ppd_parsed = pyppd.ppd.parse(ppd_file, ppd_filename)
         ppd_descriptions = [str(p) for p in ppd_parsed]
         
-        for p in ppd_parsed:
-            ppds_index[p.uri] = (start, length, ppd_descriptions)
+        # One index entry per file, it already lists all descriptions
+        if ppd_parsed:
+            ppds_index[ppd_parsed[0].uri] = (start, length, ppd_descriptions)
         
         ppds.extend(ppd_file)
 
